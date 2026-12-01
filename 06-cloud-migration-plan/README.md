@@ -255,7 +255,7 @@ gantt
 
 ---
 
-## 🧠 What I learned
+## What I learned
 - A migration starts with an **inventory and requirements**, not with technology
 - The **6R framework** forces a clear decision for every server, and **Retire** and **Retain** are valid answers
 - In Saudi Arabia, **data residency drives the region choice**. Two in-Kingdom regions make in-country DR possible
