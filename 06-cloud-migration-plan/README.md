@@ -1,4 +1,4 @@
-# Project 06 — Cloud Migration Plan for a Riyadh Healthcare Company
+# Project 06 — Cloud Migration Plan for a Healthcare Company
 
 ![Type](https://img.shields.io/badge/Type-Solution%20Design-blue)
 ![Cloud](https://img.shields.io/badge/Target-OCI%20Riyadh%20%2B%20Jeddah-red)
