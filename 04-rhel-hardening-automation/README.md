@@ -4,10 +4,10 @@
 ![Bash](https://img.shields.io/badge/Scripting-Bash-green)
 ![Security](https://img.shields.io/badge/Audit%20score-61%25%20→%20100%25-brightgreen)
 
-## 📌 Problem
+## Problem
 A company in Riyadh needs a new Linux web server that is **secure from day one**, **backed up automatically** and **monitored without manual checks**. Banks, government and telecom organisations in KSA run RHEL-based servers and follow frameworks such as the NCA Essential Cybersecurity Controls (ECC) and CIS Benchmarks.
 
-## 🏆 Result
+## Result
 **Security audit score: 61% → 83% → 100% (18/18 checks passing)**
 
 | Area | Before | After |
@@ -23,7 +23,7 @@ A company in Riyadh needs a new Linux web server that is **secure from day one**
 | Backups | None | **Nightly, verified with SHA-256, 7-day retention** |
 | Monitoring | Manual | **Hourly automated health check** |
 
-## 🏗️ Architecture
+## Architecture
 ```
  Laptop (Windows 11)                VirtualBox VM: srv-web01 (CentOS Stream 9)
  ┌──────────────┐  SSH key :22     ┌────────────────────────────────────────┐
@@ -38,7 +38,7 @@ A company in Riyadh needs a new Linux web server that is **secure from day one**
                                      192.168.56.101 (host-only network)
 ```
 
-## 🧰 Lab setup
+## Lab setup
 | Item | Value |
 |---|---|
 | Host | HP laptop, Windows 11, VirtualBox |
@@ -160,7 +160,7 @@ echo 'minlen = 12'  | sudo tee -a /etc/security/pwquality.conf
 echo 'minclass = 3' | sudo tee -a /etc/security/pwquality.conf
 sudo chage -M 90 -m 1 -W 14 sara        # same for ahmed and MohammedJunaid
 ```
-Result: score **83% → 100%** 🎯
+Result: score **83% → 100%** 
 
 ![Audit after](screenshots/09-audit-after.png)
 
@@ -203,7 +203,7 @@ The backup archived `/etc` and `/data` (5.5 MB), verified it and wrote a SHA-256
 
 ---
 
-## 📂 Repository structure
+## Repository structure
 ```
 04-rhel-hardening-automation/
 ├── README.md
@@ -214,7 +214,7 @@ The backup archived `/etc` and `/data` (5.5 MB), verified it and wrote a SHA-256
 └── screenshots/
 ```
 
-## 🧠 What I learned
+## What I learned
 - Build a server from a fresh install to a hardened, production-style state
 - **Order matters:** test SSH keys before disabling passwords, and take a snapshot before risky changes
 - LVM lets you grow storage online with no downtime
@@ -223,7 +223,7 @@ The backup archived `/etc` and `/data` (5.5 MB), verified it and wrote a SHA-256
 - Monitoring scripts are only useful if you **investigate what they find** (the mcelog case)
 - Automation and auditing turn "I think it's secure" into **measurable proof**
 
-## 🔗 Related
+## Related
 - Controls follow CIS Benchmark ideas and support NCA ECC areas such as access control, logging, backup and system hardening
 - Other projects: [Portfolio home](../README.md)
 
