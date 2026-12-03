@@ -4,7 +4,7 @@
 ![Client](https://img.shields.io/badge/Client-Windows%2011-0078D6)
 ![AD](https://img.shields.io/badge/AD%20DS%20%7C%20DNS%20%7C%20DHCP%20%7C%20GPO-Configured-brightgreen)
 
-## 📌 Scenario
+## Scenario
 **Al-Noor Trading** (fictional), a small company in Riyadh with HR, Finance and IT teams, needs a central IT setup:
 - One place to manage users and passwords
 - PCs that get their network settings automatically
@@ -13,20 +13,20 @@
 
 I built the whole environment in VirtualBox on my laptop: a domain controller (**DC01**) and a domain-joined Windows 11 workstation (**PC01**).
 
-## 🏆 Results
+## Results
 | Test (logged in as `ALNOOR\sara.ali`, HR) | Result |
 |---|---|
-| PC gets IP automatically from DHCP | ✅ `192.168.10.100`, DNS suffix `alnoor.local` |
-| PC joined to domain | ✅ `PC01` → `alnoor.local` |
-| Domain user login on PC01 | ✅ "Sign in to: ALNOOR" |
-| Weak password `Test@123` | ❌ **Rejected** by domain password policy |
-| Password containing the user's name | ❌ **Rejected** (complexity rule) |
-| Public drive mapped by GPO | ✅ **P:** appears automatically |
-| HR share | ✅ Access allowed (member of `GG_HR`) |
-| Finance share | ❌ **"You do not have permission"** (least privilege) |
-| `gpresult /r` | ✅ `Map-Drives` applied from `DC01.alnoor.local` |
+| PC gets IP automatically from DHCP | Pass: `192.168.10.100`, DNS suffix `alnoor.local` |
+| PC joined to domain | Pass: `PC01` → `alnoor.local` |
+| Domain user login on PC01 | Pass: "Sign in to: ALNOOR" |
+| Weak password `Test@123` | Blocked: **rejected** by domain password policy |
+| Password containing the user's name | Blocked: **rejected** (complexity rule) |
+| Public drive mapped by GPO | Pass: **P:** appears automatically |
+| HR share | Pass: Access allowed (member of `GG_HR`) |
+| Finance share | Blocked: **"You do not have permission"** (least privilege) |
+| `gpresult /r` | Pass: `Map-Drives` applied from `DC01.alnoor.local` |
 
-## 🏗️ Architecture
+## Architecture
 ```
             VirtualBox internal network "corpnet" — 192.168.10.0/24
  ┌───────────────────────────────────────┐        ┌────────────────────────────────┐
@@ -54,7 +54,7 @@ alnoor.local
 
 ---
 
-## 🛠️ Build steps
+## Build Steps
 
 ### 1. Domain controller basics
 ```powershell
@@ -117,9 +117,9 @@ Get-ADComputer PC01 | Move-ADObject -TargetPath "OU=Computers,OU=AlNoor,DC=alnoo
 
 ---
 
-## ✅ Proof (tested as `ALNOOR\sara.ali`)
+## Validation (tested as `ALNOOR\sara.ali`)
 **Password policy rejects a weak password**
-![Password rejected](screenshots/09-password-rejected.jpg)
+![Password rejected](screenshots/09-password-rejected.png)
 
 **Domain login and mapped drive**
 ![Domain user login](screenshots/10-domain-user-login.png)
@@ -135,7 +135,7 @@ Get-ADComputer PC01 | Move-ADObject -TargetPath "OU=Computers,OU=AlNoor,DC=alnoo
 
 ---
 
-## 🔧 Troubleshooting runbooks (real issues from this build)
+## Troubleshooting Runbooks
 | # | Problem | Root cause |
 |---|---|---|
 | [RB-01](runbooks/RB-01-dhcp-169-254.md) | Client gets `169.254.x.x` | DC01 / DHCP server not running |
@@ -143,12 +143,12 @@ Get-ADComputer PC01 | Move-ADObject -TargetPath "OU=Computers,OU=AlNoor,DC=alnoo
 | [RB-03](runbooks/RB-03-move-adobject-error.md) | `Move-ADObject`: "parent is uninstantiated or deleted" | Typo in OU path (`Computer` vs `Computers`) |
 | [RB-04](runbooks/RB-04-password-complexity.md) | Strong password rejected | Complexity rule blocks the user's own name |
 
-## 💻 Lab notes
+## Lab Environment Notes
 - Host: HP laptop, 8 GB RAM (≈6 GB usable), VirtualBox
 - DC01: 2 GB RAM · PC01: 3 GB RAM. Windows 11 needs 4 GB during setup, so I used the `LabConfig\BypassRAMCheck` registry key in setup (**lab use only**)
 - Running both VMs together is tight on 8 GB, so I always started **DC01 first**, then PC01
 
-## 🧠 What I learned
+## Key Learnings
 - How AD DS, DNS and DHCP depend on each other: no DC = no IP, no DNS, no domain login
 - **OU design matters:** a GPO only applies to objects inside the OU it's linked to
 - Share + NTFS permissions together, with inheritance removed, give real least privilege

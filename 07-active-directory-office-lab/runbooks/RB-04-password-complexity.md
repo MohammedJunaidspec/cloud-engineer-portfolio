@@ -23,7 +23,7 @@ net user sara.ali /logonpasswordchg:no
 ## Related check
 A short password such as `Test@123` (8 characters) was correctly rejected because of the **12-character minimum**. That's the policy working as designed.
 
-![Password rejected](../screenshots/09-password-rejected.jpg)
+![Password rejected](../screenshots/09-password-rejected.png)
 
 ## Prevention
 Tell users the complexity rules, including "don't use your own name", when they first log in.
