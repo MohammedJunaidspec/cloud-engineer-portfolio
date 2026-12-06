@@ -11,5 +11,6 @@ Hands-on cloud projects by Mohammed Junaid (Azure, AWS, Terraform, Linux).
 |05|[VMware vSphere ESXi 8 home lab](https://github.com/MohammedJunaidspec/vsphere-esxi8-homelab)|VMware ESXi 8, Workstation Pro, vSwitches, datastores|Done|
 | 06 | [Cloud migration plan – healthcare (OCI)](./06-cloud-migration-plan) | OCI, 6R strategy, PDPL, NCA ECC/CCC, cost & DR planning | Done |
 | 07 | [Active Directory office lab – Al-Noor Trading](./07-active-directory-office-lab) | Windows Server 2022, AD DS, DNS, DHCP, Group Policy, NTFS | Done |
+| 08 | [OCI core infrastructure lab](./08-oci-core-infrastructure-lab) | OCI VCN, Compute, Block Volume, Object Storage, Autonomous DB, OCI CLI | Done |
 
 
